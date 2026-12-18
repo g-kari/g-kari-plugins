@@ -28,7 +28,7 @@ function rules() {
   return result;
 }
 test('official local ast-grep version is pinned', () => {
-  const result = run(['--version']); assert.equal(result.status, 0); assert.equal(result.stdout.trim(), 'ast-grep 0.51.1');
+  const result = run(['--version']); assert.equal(result.status, 0); assert.equal(result.stdout.trim(), 'ast-grep 0.51.3');
 });
 test('structural TypeScript search excludes matching strings and preserves input', () => fixture(dir => {
   const code = "const text = 'oldFunc(1)';\noldFunc (1, 2);\notherFunc(3);\n";
@@ -86,7 +86,7 @@ test('classification and rewrite snapshots run in an isolated project', () => fi
   assert.notEqual(run(['test'], '', dir).status, 0, 'snapshot replay must catch a wrong rewrite');
   rmSync(rulePath);
   const skipped = run(['test'], '', dir);
-  assert.equal(skipped.status, 0);
+  assert.notEqual(skipped.status, 0);
   assert.match(skipped.stdout + skipped.stderr, /Configuration not found!|0 passed; 0 failed/, 'missing rule must be rejected by the output guard');
 }));
 test('callee-only rewrite retains generic/optional arguments and non-call references', () => fixture(dir => {
