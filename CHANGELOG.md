@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25
+
+- Add web-development-workflow 0.1.0 to both catalogs with the same skill, bounded graph/feedback loop, evidence-based acceptance and separate integration/deployment/live verification. Instruction-only; no hooks or integrations.
+- Add package contract tests and manual evaluation scenarios; the latter are not claimed as executed.
+
 ## 2026-10-08
 
 - Add Cloudflare security-audit 1.0.0 to both catalogs with an unmodified pinned upstream skill, domain companions, schema and offline validators.

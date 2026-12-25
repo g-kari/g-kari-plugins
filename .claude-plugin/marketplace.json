@@ -304,6 +304,24 @@
         "llm",
         "mcp"
       ]
+    },
+    {
+      "name": "web-development-workflow",
+      "source": "./web-development-workflow",
+      "description": "Webサイト・Webアプリの目的から逆算し、グラフと反復、独立評価、決定論的品質ゲート、実操作と公開確認を結ぶ開発ワークフロー。",
+      "version": "0.1.0",
+      "author": {
+        "name": "g-kari"
+      },
+      "keywords": [
+        "web-development",
+        "workflow",
+        "quality-gates",
+        "tdd",
+        "ui-ux",
+        "verification",
+        "deployment"
+      ]
     }
   ]
 }

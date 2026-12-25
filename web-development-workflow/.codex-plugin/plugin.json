@@ -1,0 +1,14 @@
+{
+  "name": "web-development-workflow",
+  "version": "0.1.0",
+  "description": "Webサイト・Webアプリの目的から逆算し、グラフと反復、独立評価、決定論的品質ゲート、実操作と公開確認を結ぶ開発ワークフロー。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "web-development-workflow",
+    "shortDescription": "web-development-workflow",
+    "longDescription": "Webサイト・Webアプリの目的から逆算し、グラフと反復、独立評価、決定論的品質ゲート、実操作と公開確認を結ぶ開発ワークフロー。",
+    "developerName": "g-kari",
+    "category": "Developer Tools"
+  },
+  "hooks": []
+}
