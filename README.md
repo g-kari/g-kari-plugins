@@ -12,6 +12,7 @@ codex plugin list --marketplace g-kari-plugins --available
 codex plugin add ast-grep-practice@g-kari-plugins
 codex plugin add gh-fix-ci@g-kari-plugins
 codex plugin add playwright-test@g-kari-plugins
+codex plugin add web-development-workflow@g-kari-plugins
 codex plugin add security-audit@g-kari-plugins
 codex plugin add owasp-code-security@g-kari-plugins
 codex plugin add owasp-ai-security@g-kari-plugins
@@ -60,6 +61,7 @@ npm run export:dsh -- --output /absolute/path/to/dsh-project/.dsh/skills
 | ast-grep-practice | ast-grep-practice | AST 構造検索、lint、rewrite、分類・snapshot テスト。ローカル ast-grep |
 | gh-fix-ci | gh-fix-ci | GitHub Actions の PR 失敗診断と依頼された修正。既存 GitHub 接続 / gh |
 | playwright-test | playwright-test | E2E、web-first assertion、ネットワーク、ダイアログ、CI。対象プロジェクトの Playwright |
+| web-development-workflow | web-development-workflow | Web開発のグラフ、受入基準、独立評価、品質ゲート、実操作、公開検証。指示のみ、追加権限・自動実行なし |
 | copilot-review | copilot-review | Copilot による5観点の差分レビュー。Copilot CLI とコード送信の許可 |
 | plan-review | plan-review | Copilot による計画・設計の5観点レビュー。Copilot CLI |
 | claudemd-optimizer | claudemd-optimizer | CLAUDE.md または Codex AGENTS.md の整理 |

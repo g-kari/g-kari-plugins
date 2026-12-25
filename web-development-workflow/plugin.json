@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "web-development-workflow",
+  "version": "0.1.0",
+  "description": "Webサイト・Webアプリの目的から逆算し、グラフと反復、独立評価、決定論的品質ゲート、実操作と公開確認を結ぶ開発ワークフロー。",
+  "author": {
+    "name": "g-kari"
+  },
+  "repository": "https://github.com/g-kari/g-kari-plugins",
+  "keywords": [
+    "web-development",
+    "workflow",
+    "quality-gates",
+    "tdd",
+    "ui-ux",
+    "verification",
+    "deployment"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "web-development-workflow",
+        "shortDescription": "web-development-workflow",
+        "longDescription": "Webサイト・Webアプリの目的から逆算し、グラフと反復、独立評価、決定論的品質ゲート、実操作と公開確認を結ぶ開発ワークフロー。",
+        "developerName": "g-kari",
+        "category": "Developer Tools"
+      },
+      "hooks": []
+    }
+  }
+}
