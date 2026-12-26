@@ -5,6 +5,13 @@
 ```yaml
 goal: "ユーザーが設定画面から値を変更し、再読込して確認できる"
 scope: "依頼された設定画面と関連保存処理"
+continuation:
+  requested: false
+  stop_condition: null
+  latest_instruction_checked_at: null
+  candidate_evidence: []
+  proposed_improvement: null
+  next_check: null
 revision:
   base: null
   head: null

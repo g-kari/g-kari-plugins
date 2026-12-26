@@ -24,12 +24,22 @@ test('web workflow is discoverable in both catalogs with synchronized manifests'
   const overlay = json(name + '/.codex-plugin/plugin.json');
   for (const m of [portable, legacy, overlay]) {
     assert.equal(m.name, name);
-    assert.equal(m.version, '0.1.0');
+    assert.equal(m.version, '0.2.0');
   }
   assert.deepEqual(portable.extensions['com.openai'].hooks, []);
   assert.deepEqual(overlay.hooks, []);
   assert.equal(overlay.skills, './skills/');
   assert.equal(legacy.hooks, undefined);
+});
+
+test('continuous work requires opt-in and checks stop before starting another task', () => {
+  const skill = read(name + '/skills/' + name + '/SKILL.md');
+  const section = skill.split('## 継続改善')[1]?.split('\n## ')[0];
+  assert.ok(section);
+  for (const rule of ['明示的に依頼', '単発', '停止指示', '重複', '探索', '提案', '着手',
+    '許可範囲', '次回', '再試行', '定期実行']) assert.ok(section.includes(rule), rule);
+  assert.ok(section.indexOf('停止指示') < section.indexOf('探索'));
+  assert.ok(section.indexOf('提案') < section.indexOf('着手'));
 });
 
 test('package is instruction-only and does not install permissions or executable hooks', () => {
