@@ -27,8 +27,49 @@ function rules() {
   }
   return result;
 }
+function pinnedAstGrepVersion(manifest, lock) {
+  const name = '@ast-grep/cli';
+  const version = manifest.devDependencies?.[name];
+  assert.match(version ?? '', /^\d+\.\d+\.\d+$/, 'ast-grep must have an exact stable version pin');
+  assert.equal(lock.packages?.['']?.devDependencies?.[name], version, 'root lock pin must match manifest');
+  const resolved = lock.packages?.[`node_modules/${name}`];
+  assert.equal(resolved?.version, version, 'locked CLI must match manifest');
+  const native = Object.entries(resolved.optionalDependencies ?? {});
+  assert.ok(native.length > 0, 'locked native CLI packages are required');
+  for (const [packageName, pin] of native) {
+    assert.equal(pin, version, `${packageName}: optional pin must match CLI`);
+    assert.equal(lock.packages?.[`node_modules/${packageName}`]?.version, version, `${packageName}: locked native CLI must match`);
+  }
+  return version;
+}
 test('official local ast-grep version is pinned', () => {
-  const result = run(['--version']); assert.equal(result.status, 0); assert.equal(result.stdout.trim(), 'ast-grep 0.51.3');
+  const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
+  const expected = pinnedAstGrepVersion(manifest, lock);
+  const result = run(['--version']); assert.equal(result.status, 0);
+  assert.equal(result.stdout.trim(), `ast-grep ${expected}`);
+});
+test('ast-grep pin gate rejects ranges, inconsistent locks and native version drift', () => {
+  const name = '@ast-grep/cli';
+  const manifest = { devDependencies: { [name]: '1.2.3' } };
+  const platform = '@ast-grep/cli-linux-x64-gnu';
+  const lock = { packages: {
+    '': { devDependencies: { [name]: '1.2.3' } },
+    [`node_modules/${name}`]: { version: '1.2.3', optionalDependencies: { [platform]: '1.2.3' } },
+    [`node_modules/${platform}`]: { version: '1.2.3' },
+  } };
+  assert.equal(pinnedAstGrepVersion(manifest, lock), '1.2.3');
+  assert.throws(() => pinnedAstGrepVersion({ devDependencies: { [name]: '^1.2.3' } }, lock), /exact stable version pin/);
+  for (const [message, mutate] of [
+    [/root lock pin/, value => { value.packages[''].devDependencies[name] = '1.2.2'; }],
+    [/locked CLI/, value => { value.packages[`node_modules/${name}`].version = '1.2.2'; }],
+    [/optional pin/, value => { value.packages[`node_modules/${name}`].optionalDependencies[platform] = '1.2.2'; }],
+    [/locked native CLI/, value => { delete value.packages[`node_modules/${platform}`]; }],
+  ]) {
+    const changed = structuredClone(lock);
+    mutate(changed);
+    assert.throws(() => pinnedAstGrepVersion(manifest, changed), message);
+  }
 });
 test('structural TypeScript search excludes matching strings and preserves input', () => fixture(dir => {
   const code = "const text = 'oldFunc(1)';\noldFunc (1, 2);\notherFunc(3);\n";

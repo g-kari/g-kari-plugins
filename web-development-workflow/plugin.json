@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "web-development-workflow",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Webサイト・Webアプリの目的から逆算し、グラフと反復、独立評価、決定論的品質ゲート、実操作と公開確認を結ぶ開発ワークフロー。継続依頼時は改善を探索・提案して許可内で着手する。",
   "author": {
     "name": "g-kari"
